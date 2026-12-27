@@ -60,25 +60,27 @@ function formatAccount(account) {
 
 //Task 2  Imperative to Functional Refactor
 function accountsWithBonus(accounts) {
-    const result = accounts
-        .filter(account => account.isActive && (account.balance ?? 0) && account.balance > 1000)
-        .map(account => ({
-            id: account.id,
-            holder: account.holder.toUpperCase() ?? 'UNKNOWN',
-            balanceWithBonus: (account.balance ?? 0) * 1.02
-        }));
-
+  return accounts
+    .filter(account => account.isActive && (account.balance ?? 0) > 1000)
+    .map(account => ({
+      id: account.id,
+      holder: account.holder?.toUpperCase() ?? 'UNKNOWN',
+      balanceWithBonus: (account.balance ?? 0) * 1.02
+    }));
 }
+
+console.log("Task 2:", accountsWithBonus(accounts));
 
 //Task 3  reduce — Transaction Summary
 function getNetTransactionTotal(transactions) {
 
     const total = transactions.reduce((sum, amount) => sum + amount, 0);
     console.log(total);
-
+   return total;
 
 }
 
+console.log("Task 3 (Ali):", getNetTransactionTotal(accounts[0].transactions)); // 50
 
 //Task 4- First-Class & Higher-Order Functions
 //formatter separates the formatting functionality and makes it reusable and maintainable
@@ -104,7 +106,7 @@ const names = processAccounts(accounts, (acc) => acc.holder ?? 'UNKNOWN');
 const accountAlert = {
     bankName: 'Secure Bank',
     sendAlert() {
-       // console.log(this.bankName + ' alert sent');
+       console.log(this.bankName + ' alert sent');
     }
 };
 
@@ -118,7 +120,6 @@ setTimeout(() => accountAlert.sendAlert(), 2000);
 // Currying lets us set the rate once and reuse the function with different amounts without passing the rate every time.
 
 function createFeeCalculator(rate) {
-    // your code — do not calculate anything here yet
 
     function nestedfeeCalculator(amount) {
          return rate * amount ;
@@ -130,10 +131,10 @@ const wireFee = createFeeCalculator(0.015);
 const internationalFee = createFeeCalculator(0.03);
 const atmFee = createFeeCalculator(0.005);
 
-// console.log(wireFee(1000));
-// console.log(wireFee(2000));
-// console.log(internationalFee(1000));  
-// console.log(atmFee(500));
+console.log(wireFee(1000));
+console.log(wireFee(2000));
+console.log(internationalFee(1000));  
+console.log(atmFee(500));
 
 
 //Task -7 Composition lets us mix and reuse roles easily without creating a separate class for every
