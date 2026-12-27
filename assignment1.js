@@ -200,7 +200,9 @@ console.log(reviewer.viewAuditLogs()); // 'Layla viewed audit logs'
 
 
 //Optional challenge
- 
+ // Optional Challenge: Added a secure transfer capability to Sara using composition.
+// The transfer is successful only when approved; otherwise, it is denied.
+
 const secureTransfer = {
   transferIfApproved(amount, approved) {
     if (!approved) {
