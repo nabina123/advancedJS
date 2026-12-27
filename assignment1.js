@@ -39,11 +39,7 @@ const roleCapabilities = {
     }
 };
 
-// Use a default holder of 'UNKNOWN' when holder is missing or null
-// • Use a default balance of 0 when balance is null or undefined — use ??, not ||
-// • Add a status property: 'ACTIVE' or 'INACTIVE' based on isActive
-// • Add an availableBalance property equal to the safe balance value
-// • The same input must always produce the same output — that is what makes it a pure function
+
 
 //Task 1  Pure Function — Safe Account Formatter
 function formatAccount(account) {
@@ -78,10 +74,11 @@ function accountsWithBonus(accounts) {
 function getNetTransactionTotal(transactions) {
 
     const total = transactions.reduce((sum, amount) => sum + amount, 0);
-    //console.log(total);
+    console.log(total);
 
 
 }
+
 
 //Task 4- First-Class & Higher-Order Functions
 //formatter separates the formatting functionality and makes it reusable and maintainable
@@ -139,7 +136,8 @@ const atmFee = createFeeCalculator(0.005);
 // console.log(atmFee(500));
 
 
-//Task -7 Composition lets us mix and reuse roles easily without creating a separate class for every role combination supporting the multiple inheritence
+//Task -7 Composition lets us mix and reuse roles easily without creating a separate class for every
+//  role combination supporting the multiple inheritence
 function createEmployee(name) {
   return { name };
 }
